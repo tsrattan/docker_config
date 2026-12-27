@@ -33,3 +33,6 @@ __pycache__/
 
 # UniFi runtime files
 /unifi/run/
+
+# Plex runtime library (4.8 GB)
+/plex/library/
