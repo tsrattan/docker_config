@@ -1,0 +1,26 @@
+---
+name: plex
+
+services:
+  plex:
+    image: ghcr.io/linuxserver/plex:latest
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
+    container_name: plex
+    restart: unless-stopped
+
+    network_mode: host
+
+    environment:
+      PUID: "1001"
+      PGID: "1001"
+      TZ: Australia/Sydney
+      VERSION: docker
+      PLEX_CLAIM: ${PLEX_CLAIM:-}
+
+    volumes:
+      - /mnt/Seagate/.config/plex/library:/config
+      - /mnt/Seagate/Tv:/tv
+      - /mnt/Seagate/downloads/complete/video:/misc
+      - /mnt/Red/Movies:/movies
+      - /mnt/Seagate/Fitness:/personal
