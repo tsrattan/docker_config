@@ -1,0 +1,465 @@
+# Docker Config & Dotfiles
+
+Personal backup repository for configuration files stored in `/mnt/Seagate/.config`.
+
+This repository uses a **Git bare repository** to manage configuration files without placing a `.git` directory inside the working configuration directory.
+
+## Repository Details
+
+| Item | Value |
+|---|---|
+| GitHub Repository | `git@github.com:tsrattan/docker_config.git` |
+| Repository Type | Private |
+| Git Method | Bare Git Repository |
+| Working Directory | `/mnt/Seagate/.config` |
+| Bare Repository | `/mnt/Seagate/docker_config.git` |
+| Branch | `main` |
+| Remote | `origin` |
+| Authentication | SSH |
+
+## 1. Directory Structure
+
+```text
+/mnt/Seagate/
+├── .config/
+│   ├── .gitignore
+│   ├── nvim/
+│   ├── xmobar/
+│   ├── xmonad/
+│   ├── kitty/
+│   ├── rofi/
+│   ├── alacritty/
+│   ├── homepage/
+│   └── ...
+│
+└── docker_config.git/
+    ├── HEAD
+    ├── config
+    ├── objects/
+    └── refs/
+```
+
+The bare repository stores Git history separately from the actual configuration files.
+
+## 2. Git Alias
+
+Add the following alias to `~/.zshrc`:
+
+```bash
+alias config='/usr/bin/git --git-dir=/mnt/Seagate/docker_config.git --work-tree=/mnt/Seagate/.config'
+```
+
+Reload the shell:
+
+```bash
+source ~/.zshrc
+```
+
+All Git operations can now be performed using `config` instead of `git`.
+
+## 3. Initial Git Configuration
+
+Configure Git to hide untracked files by default:
+
+```bash
+config config --local status.showUntrackedFiles no
+```
+
+Set the SSH remote:
+
+```bash
+config remote set-url origin git@github.com:tsrattan/docker_config.git
+```
+
+Verify the remote:
+
+```bash
+config remote -v
+```
+
+Expected:
+
+```text
+origin  git@github.com:tsrattan/docker_config.git (fetch)
+origin  git@github.com:tsrattan/docker_config.git (push)
+```
+
+## 4. SSH Authentication
+
+Test the GitHub SSH connection:
+
+```bash
+ssh -T git@github.com
+```
+
+Expected response:
+
+```text
+Hi tsrattan! You've successfully authenticated,
+but GitHub does not provide shell access.
+```
+
+If an SSH key is not available, generate one:
+
+```bash
+ssh-keygen -t ed25519 -C "your-email@example.com"
+```
+
+Start the SSH agent:
+
+```bash
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_ed25519
+```
+
+Display the public key:
+
+```bash
+cat ~/.ssh/id_ed25519.pub
+```
+
+Add the public key to:
+
+https://github.com/settings/keys
+
+Never upload or share the private key.
+
+## 5. Git Ignore
+
+The `.gitignore` file prevents application databases, logs, secrets and runtime files from being committed.
+
+Example:
+
+```gitignore
+# UniFi runtime data
+/unifi/data/
+/unifi/logs/
+
+# Portainer runtime data
+/portainer/data/
+/portainer/logs/
+
+# General runtime files
+*.log
+*.tmp
+*.pid
+
+# Cache
+.cache/
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+secrets/
+```
+
+Review exclusions before adding application directories. Some applications store useful configuration inside their data directories.
+
+## 6. Automated Push Script
+
+A helper script called `gitpush` is used to stage tracked modifications, commit and push changes.
+
+Location:
+
+```text
+~/.local/bin/gitpush
+```
+
+Script:
+
+```bash
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+GIT_DIR="/mnt/Seagate/docker_config.git"
+WORK_TREE="/mnt/Seagate/.config"
+
+gitconfig() {
+    /usr/bin/git --git-dir="$GIT_DIR" --work-tree="$WORK_TREE" "$@"
+}
+
+# Check repository
+if [[ ! -d "$GIT_DIR" ]]; then
+    echo "Error: Bare Git repository not found."
+    exit 1
+fi
+
+cd "$WORK_TREE"
+
+echo "Checking configuration changes..."
+
+# Stage tracked modifications and deletions
+gitconfig add -u
+gitconfig add .gitignore
+
+# Display changes
+gitconfig status --short
+
+# Check for changes
+if gitconfig diff --cached --quiet; then
+    echo "Nothing to commit."
+    exit 0
+fi
+
+# Commit
+MESSAGE="${*:-Update Docker configuration}"
+
+gitconfig commit -m "$MESSAGE"
+
+# Push
+echo "Pushing changes to GitHub..."
+gitconfig push origin main
+
+echo "Successfully pushed changes to GitHub."
+```
+
+Make the script executable:
+
+```bash
+mkdir -p ~/.local/bin
+chmod +x ~/.local/bin/gitpush
+```
+
+Ensure `~/.local/bin` is included in your PATH.
+
+### Using gitpush
+
+Default commit message:
+
+```bash
+gitpush
+```
+
+Custom commit message:
+
+```bash
+gitpush "Update Docker configurations"
+```
+
+Another example:
+
+```bash
+gitpush "Update Homepage and Sonarr settings"
+```
+
+### What gitpush does
+
+| Operation | Behaviour |
+|---|---|
+| Modified tracked files | Automatically staged |
+| Deleted tracked files | Automatically staged |
+| New untracked files | Not automatically added |
+| `.gitignore` | Automatically staged |
+| Commit | Automatically created |
+| Push | Pushes to GitHub `main` |
+
+**Important:** New files must be explicitly added before running `gitpush`.
+
+For example:
+
+```bash
+config add homepage/
+gitpush "Add Homepage configuration"
+```
+
+This prevents accidentally committing databases, secrets and other unwanted files.
+
+## 7. Common Git Commands
+
+### Check repository status
+
+```bash
+config status
+```
+
+### View changes
+
+```bash
+config diff
+```
+
+### View staged changes
+
+```bash
+config diff --cached
+```
+
+### Add a specific directory
+
+```bash
+config add nvim/
+```
+
+### Add a specific file
+
+```bash
+config add .gitignore
+```
+
+### Commit manually
+
+```bash
+config commit -m "Update configuration"
+```
+
+### Push to GitHub
+
+```bash
+config push
+```
+
+### Pull changes
+
+```bash
+config pull
+```
+
+### View commit history
+
+```bash
+config log --oneline
+```
+
+### List tracked files
+
+```bash
+config ls-files
+```
+
+### Check remote
+
+```bash
+config remote -v
+```
+
+## 8. Adding New Application Configurations
+
+When adding a new application configuration:
+
+1. Copy or create the configuration inside `/mnt/Seagate/.config`.
+2. Check that it does not contain passwords, API tokens or runtime databases.
+3. Explicitly add the directory to Git.
+4. Run `gitpush`.
+
+Example:
+
+```bash
+config add new_application/
+gitpush "Add new application configuration"
+```
+
+## 9. Removing Files from Git Tracking
+
+To stop tracking a directory without deleting the actual files:
+
+```bash
+config rm -r --cached directory_name/
+```
+
+Example:
+
+```bash
+config rm -r --cached portainer/data/
+```
+
+Add the directory to `.gitignore` afterwards.
+
+## 10. Troubleshooting
+
+### SSH authentication failure
+
+```bash
+ssh -T git@github.com
+```
+
+Check loaded SSH keys:
+
+```bash
+ssh-add -l
+```
+
+### Check Git remote
+
+```bash
+config remote -v
+```
+
+### Push rejected
+
+```bash
+config status
+config log --oneline
+```
+
+Check for large files and accidentally committed secrets.
+
+GitHub blocks files larger than 100 MB and may block detected secrets through push protection.
+
+Do not bypass secret scanning simply to make a push succeed.
+
+### Check tracked files in a directory
+
+```bash
+config ls-files portainer/
+```
+
+### Remove accidentally staged files
+
+```bash
+config restore --staged filename
+```
+
+## 11. Important Backup Principles
+
+- Keep the bare Git repository separate from `.config`.
+- Track configuration files, scripts and deployment definitions.
+- Do not commit passwords, API tokens or private keys.
+- Exclude application databases and runtime logs.
+- Explicitly add new directories.
+- Review staged changes before committing.
+- Keep a separate backup of application databases and persistent Docker volumes.
+
+---
+
+## Quick Reference
+
+| Task | Command |
+|---|---|
+| Check changes | `config status` |
+| Add directory | `config add directory/` |
+| Commit and push | `gitpush "Update configuration"` |
+| Push manually | `config push` |
+| Pull changes | `config pull` |
+| View history | `config log --oneline` |
+| View tracked files | `config ls-files` |
+| Check remote | `config remote -v` |
+| Test SSH | `ssh -T git@github.com` |
+
+**Primary workflow:**
+
+```bash
+config add application_name/
+gitpush "Describe your changes"
+```
+----
+echo "# docker_config" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin git@github.com:tsrattan/docker_config.git
+git push -u origin main
+
+…or push an existing repository from the command line
+
+git remote add origin git@github.com:tsrattan/docker_config.git
+git branch -M main
+git push -u origin main
+----
+
+This repository is intended to provide a convenient backup and version history of personal Linux and Docker-related configuration files.
