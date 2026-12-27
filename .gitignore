@@ -1,0 +1,13 @@
+# UniFi runtime data
+/unifi/data/
+/unifi/logs/
+
+# General runtime files
+*.log
+*.tmp
+*.pid
+
+# Cache
+.cache/
+__pycache__/
+*.pyc

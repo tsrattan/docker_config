@@ -1,0 +1,60 @@
+---
+id: acgrip
+name: ACG.RIP
+description: "ACG.RIP is a CHINESE Public torrent tracker for the latest anime and Japanese related torrents"
+language: zh-CN
+type: public
+followredirect: true
+encoding: UTF-8
+links:
+  - https://acg.rip/
+
+caps:
+  categories:
+    1: TV
+
+  modes:
+    search: [q]
+    tv-search: [q, season, ep]
+
+settings: []
+
+search:
+  paths:
+    - path: .xml
+      response:
+        type: xml
+
+  inputs:
+    term: "{{ .Keywords }}"
+
+  rows:
+    selector: rss > channel > item
+
+  fields:
+    category:
+      text: 1
+    title:
+      selector: title
+    details:
+      selector: link
+    download:
+      selector: enclosure
+      attribute: url
+    size:
+      selector: :nth-last-child(2)
+    date:
+      # Sun, 27 Dec 2026 03:10:12 +0000
+      selector: pubDate
+      filters:
+        - name: dateparse
+          args: "ddd, dd MMM yyyy HH:mm:ss zzz"
+    seeders:
+      text: 1
+    leechers:
+      text: 1
+    downloadvolumefactor:
+      text: 0
+    uploadvolumefactor:
+      text: 1
+# rss xml

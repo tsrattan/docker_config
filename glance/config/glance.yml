@@ -1,0 +1,468 @@
+branding:
+  logo-url: /assets/img/TJ_logo_4.png
+  favicon-url: /assets/img/TJ_logo_2.png
+
+server:
+  port: 8080
+  assets-path: /app/assets
+
+pages:
+  - name: Startpage
+    head-widgets:
+      - type: markets
+        hide-header: true
+        markets:
+          - symbol: GOLD.AX
+            name: Gold
+          - symbol: BTC-AUD
+            name: Bitcoin
+          - symbol: NVDA
+            name: NVIDIA
+          - symbol: AAPL
+            name: Apple
+          - symbol: MSFT
+            name: Microsoft
+
+    columns:
+      - size: small
+        widgets:
+          - type: monitor
+            cache: 1m
+            title: Services
+            sites:
+              - title: pfSense
+                url: https://pf.netsol.fyi
+                icon: sh:pfsense-light
+              - title: Plex
+                url: http://172.16.0.9:32400/web
+                icon: sh:plex
+              - title: Home Assistant
+                url: http://172.16.0.6:8123
+                icon: sh:home-assistant-light
+              - title: Transmission
+                url: http://172.16.0.9:9091
+                icon: sh:transmission
+              - title: Portainer
+                url: http://172.16.0.9:9000
+                icon: sh:portainer-light
+              - title: Sonarr
+                url: http://172.16.0.9:8989/
+                icon: sh:sonarr
+              - title: Prowlarr
+                url: http://172.16.0.9:9696/
+                icon: sh:prowlarr
+              - title: Metube
+                url: http://172.16.0.9:93/
+                icon: sh:metube
+              - title: Unifi-Controller
+                url: https://unifi.netsol.fyi
+                icon: sh:ubiquiti-unifi
+              - title: Receipt
+                url: http://172.16.0.9:8088/
+                icon: sh:invoiceshelf
+              - title: Speedtest
+                url: http://172.16.0.9:8765/
+                icon: sh:speedtest-light
+              - title: Broadlink Manager
+                url: http://172.16.0.9:8766/
+                icon: /assets/img/broad-link.png
+              - title: Paprika
+                url: http://172.16.0.9:8086
+                icon: /assets/img/paprika.png
+
+      - size: full
+        widgets:
+          - type: search
+            search-engine: google
+            autofocus: true
+
+          - type: bookmarks
+            groups:
+              - title: General
+                links:
+                  - title: Sikhi
+                    url: https://www.sikhitothemax.org
+                  - title: Gmail
+                    url: https://mail.google.com/mail/u/0/
+                  - title: Calendar
+                    url: https://calendar.google.com/calendar/u/0/r
+                  - title: Reddit
+                    url: https://www.reddit.com/
+                  - title: Council
+                    url: https://blacktown.enotices.com.au
+                  - title: Cockpit
+                    url: https://localhost:9090/
+                  - title: Cups Webpage
+                    url: http://localhost:631
+                  - title: HP Printer
+                    url: http://172.16.0.31
+                  - title: Downloadly
+                    url: https://downloadly.ir
+                  - title: iBoss
+                    url: https://ibossauorchard.securitasamea.com/Planning/Calendar
+
+              - title: Shopping
+                links:
+                  - title: Amazon
+                    url: https://www.amazon.com.au
+                  - title: AliExpress
+                    url: https://www.aliexpress.com/
+                  - title: AllBids
+                    url: https://www.allbids.com.au/
+                  - title: Bunnings
+                    url: https://www.bunnings.com.au
+                  - title: Bunbougu
+                    url: https://www.bunbougu.com.au/
+                  - title: Chemist Warehouse
+                    url: https://www.chemistwarehouse.com.au
+                  - title: David Jones
+                    url: https://www.davidjones.com
+                  - title: eBay
+                    url: https://www.ebay.com.au
+                  - title: Jaycar
+                    url: https://www.jaycar.com.au/
+                  - title: Myer
+                    url: https://www.myer.com.au
+                  - title: officeworks
+                    url: https://www.officeworks.com.au/
+
+              - title: Entertainment
+                links:
+                  - title: YouTube
+                    url: https://www.youtube.com/
+                  - title: Netflix
+                    url: https://www.netflix.com/browse
+                  - title: Prime Video
+                    url: https://www.primevideo.com/
+                  - title: Goku
+                    url: https://goku.sx/
+                  - title: DesiCinema
+                    url: https://desicinemas.to/
+                  - title: PlayDesi
+                    url: https://playdesi.net/playdesi
+                  - title: Dramacool
+                    url: https://dramacool.bg
+                  - title: Sflix
+                    url: https://sflix.to/home
+                  - title: Braflix
+                    url: https://braflixtv.tube/home
+                  - title: HydraHd
+                    url: https://hydrahd.com/
+                  - title: HD Today
+                    url: https://www5.hdtodaytv.tv/home
+                  - title: KLCIS
+                    url: https://stream.klcis.cc/index
+
+              - title: Ai
+                links:
+                  - title: ChatGPT
+                    url: https://chatgpt.com/
+                  - title: Grok
+                    url: https://grok.com/
+                  - title: Copilot
+                    url: https://copilot.microsoft.com/
+                  - title: Gemini
+                    url: https://gemini.google.com
+
+              - title: Finance
+                links:
+                  - title: CBA
+                    url: https://www.commbank.com.au
+                  - title: PayPal
+                    url: https://www.paypal.com
+
+              - title: Cloud Storage
+                links:
+                  - title: Google Drive
+                    url: https://drive.google.com/drive/u/0/home
+                  - title: OneDrive
+                    url: https://onedrive.live.com/?id=root&cid=B1235B1C4C5AEC96
+                  - title: Outlook
+                    url:  https://onedrive.live.com/?id=root&cid=750C61A652C7CFF2
+
+              - title: Tech
+                links:
+                  - title: Arch Wiki
+                    url: https://wiki.archlinux.org
+                  - title: Docker Hub
+                    url: https://hub.docker.com
+                  - title: GitHub
+                    url: https://github.com/tsrattan
+                  - title: Stack Overflow
+                    url: https://stackoverflow.com
+                  - title: Cloudflare
+                    url: https://dash.cloudflare.com
+                  - title: iCloud
+                    url: https://www.icloud.com/find/
+                  - title: Github Gist
+                    url: https://gist.github.com/tsrattan/616080b8eb8943f60786ecd97a2399cd
+                  - title: Mouse Tester
+                    url: /assets/mouse-tester.html
+
+              - title: Services
+                links:
+                  - title: Growatt
+                    url: http://172.16.0.125:80
+                  - title: Energy Monitor
+                    url: http://172.16.0.3
+                  - title: Frigate
+                    url: https://ha.netsol.fyi/ccab4aaf_frigate
+
+
+
+      - size: small
+        widgets:
+          - type: server-stats
+            servers:
+              - type: local
+                name: Services
+
+          - type: clock
+            hour-format: 24h
+            timezones:
+              - timezone: Asia/Kolkata
+                label: Delhi
+              - timezone: Asia/Singapore
+                label: Singapore
+
+
+          - type: custom-api
+            title: Cloudflared Tunnels
+            css-class: "widget-type-cloudflared"
+            cache: 15m
+            url: https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/cfd_tunnel/${CLOUDFLARE_TUNNEL_ID}/configurations
+            headers:
+              Authorization: "Bearer ${CLOUDFLARE_API_TOKEN}"
+            template: |
+              {{ $domain_name := ".tjsols.com" }}  {{/* Set your domain name */}}
+              {{ $icon := "https://raw.githubusercontent.com/tsrattan/scripts/main/img/link-down-right.png"}}
+              <style>
+                .widget-type-cloudflared li {
+                  margin-top: var(--list-half-gap);
+                  border-top: 1px solid var(--color-separator);
+                  padding-top: var(--list-half-gap);
+                }
+              </style>
+              <ul class="dynamic-columns list-gap-15 list-with-separator">
+              {{ range .JSON.Array "result.config.ingress" }}
+                {{ if (.String "hostname") }}
+                <li class="flex items-center gap-20">
+                    <div class="shrink-0">
+                        <img class="docker-container-icon" src="https://developers.cloudflare.com/logo.svg" alt="" loading="lazy">
+                    </div>
+                    <div class="min-width-0 grow">
+                      <a href='https://{{ .String "hostname" }}' class="color-highlight size-title-dynamic block text-truncate" target="_blank" rel="noreferrer">{{ .String "hostname" | trimSuffix $domain_name }}</a>
+                      {{ if (.String "service") }}
+                      <div class="flex items-center gap-10" style="margin-bottom: 5px">
+                        <div class="text-left">
+                          <img src="{{ $icon }}" alt="link" style="width: auto; height: 20px; margin-left: 0px; margin-top: -4px;">
+                        </div>
+                        <div class="size-h6 flex-1 text-left">
+                          <a href='{{ .String "service" | replaceAll "localhost" "172.16.0.6" }}' target="_blank" rel="noreferrer">{{ .String "service" }}</a>
+                        </div>
+                      </div>
+                      {{ end}}
+                    </div>
+                </li>
+                {{ end }}
+              {{ end }}
+              </ul>
+
+  - name: Home
+    columns:
+      - size: full
+        widgets:
+          - type: rss
+            limit: 10
+            collapse-after: 3
+            cache: 12h
+            feeds:
+              - url: https://feeds.feedburner.com/TechCrunch
+                title: TechCrunch
+                limit: 5
+          - type: hacker-news
+            limit: 15
+            collapse-after: 5
+
+          - type: custom-api
+            title: CryptoPanic News
+            url: https://cryptopanic.com/api/v1/posts/?auth_token=${CRYPTOPANIC_TOKEN}&public=true&filter=${filter}&currencies=${currencies}&regions=${regions}&kind=${kind}
+            cache: 1h  # Reduced cache for real-time filtering
+            parameters:
+              auth_token: ${CRYPTOPANIC_TOKEN}
+              #filter: hot # Options: rising|hot|bullish|bearish|important
+              #currencies: "SOL" # Example: BTC,ETH for multiple currencies
+              #regions: de # Example: en,de for multiple regions
+              #kind: "" # Optional: news|media
+            template: |
+              <div class="stack gap-2">
+                {{ if .JSON.Array "results" }}
+                  <ul class="list collapsible-container" data-collapse-after="10">
+                    {{ range .JSON.Array "results" }}
+                      <li class="list-item">
+                        <div class="flex items-center gap-1">
+                        <a href="{{ .String "url" }}" target="_blank" class="text-truncate-2 color-primary-if-not-visited">
+                          {{ .String "title" }}
+                        </a>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                          <span>Votes: {{ .Int "votes" }} | {{ .String "domain" }}</span>
+                          <span>{{ .String "published_at" }}</span>
+                        </div>
+                      </li>
+                    {{ end }}
+                  </ul>
+                {{ else }}
+                    {{ if .JSON.Array "info" }}
+                      <div class="alert alert-error">
+                        <strong>API Error:</strong> {{ .JSON.String "info" }}
+                      </div>
+                    {{ else }}
+                      <div class="alert alert-warning">
+                        <strong>No results found.</strong>
+                      </div>
+                    {{ end }}
+                {{ end }}
+              </div>
+
+      - size: small
+        widgets:
+          - type: calendar
+            first-day-of-week: monday
+
+
+  - name: Homelab
+    columns:
+      - size: full
+        widgets:
+          # Requires Glance to have access to the Docker socket (see install notes).
+          - type: docker-containers
+            title: Docker containers
+            hide-by-default: false
+            format-container-names: true
+
+          - type: monitor
+            title: Core services
+            cache: 1m
+            sites:
+              - title: pfSense
+                url: https://pf.netsol.fyi
+                icon: sh:pfsense-light
+              - title: Plex
+                url: http://172.16.0.9:32400/web
+                icon: sh:plex
+              - title: Home Assistant
+                url: http://172.16.0.6:8123
+                icon: sh:home-assistant-light
+              - title: Frigate
+                url: https://ha.netsol.fyi/ccab4aaf_frigate
+                icon: sh:frigate
+              - title: UniFi Controller
+                url: https://unifi.netsol.fyi
+                icon: sh:ubiquiti-unifi
+              - title: Portainer
+                url: http://172.16.0.9:9000
+                icon: sh:portainer-light
+
+      - size: small
+        widgets:
+          - type: server-stats
+            title: Glance host resources
+            servers:
+              - type: local
+                name: Services host
+
+          - type: clock
+            hour-format: 24h
+            timezones:
+              - timezone: Australia/Sydney
+                label: Sydney
+              - timezone: Asia/Kolkata
+                label: Delhi
+              - timezone: Asia/Singapore
+                label: Singapore
+
+
+theme:
+  # Default theme: Catppuccin Frappe (matches the existing desktop palette).
+  background-color: 229 19 23
+  contrast-multiplier: 1.2
+  primary-color: 222 74 74
+  positive-color: 96 44 68
+  negative-color: 359 68 71
+  disable-picker: false
+  presets:
+    catppuccin-frappe:
+      background-color: 229 19 23
+      contrast-multiplier: 1.2
+      primary-color: 222 74 74
+      positive-color: 96 44 68
+      negative-color: 359 68 71
+    catppuccin-mocha:
+      background-color: 240 21 15
+      contrast-multiplier: 1.2
+      primary-color: 217 92 83
+      positive-color: 115 54 76
+      negative-color: 347 70 65
+    catppuccin-macchiato:
+      background-color: 232 23 18
+      contrast-multiplier: 1.2
+      primary-color: 220 83 75
+      positive-color: 105 48 72
+      negative-color: 351 74 73
+    dracula:
+      background-color: 231 15 21
+      primary-color: 265 89 79
+      contrast-multiplier: 1.2
+      positive-color: 135 94 66
+      negative-color: 0 100 67
+    gruvbox-dark:
+      background-color: 0 0 16
+      primary-color: 43 59 81
+      positive-color: 61 66 44
+      negative-color: 6 96 59
+    kanagawa-dark:
+      background-color: 240 13 14
+      primary-color: 51 33 68
+      negative-color: 358 100 68
+      contrast-multiplier: 1.2
+    teal-city:
+      background-color: 225 14 15
+      primary-color: 157 47 65
+      contrast-multiplier: 1.1
+    camouflage:
+      background-color: 186 21 20
+      primary-color: 97 13 80
+      contrast-multiplier: 1.2
+    shades-of-purple:
+      background-color: 243 33 25
+      contrast-multiplier: 1.2
+      primary-color: 50 100 49
+      positive-color: 98 82 71
+      negative-color: 12 77 52
+    neon-pink:
+      background-color: 240 27 11
+      contrast-multiplier: 1.5
+      primary-color: 321 100 71
+      positive-color: 165 78 51
+      negative-color: 360 100 71
+    catppuccin-latte:
+      light: true
+      background-color: 220 23 95
+      contrast-multiplier: 1.0
+      primary-color: 220 91 54
+      positive-color: 109 58 40
+      negative-color: 347 87 44
+    peachy:
+      light: true
+      background-color: 28 40 77
+      primary-color: 155 100 20
+      negative-color: 0 100 60
+      contrast-multiplier: 1.1
+      text-saturation-multiplier: 0.5
+    zebra:
+      light: true
+      background-color: 0 0 95
+      primary-color: 0 0 10
+      negative-color: 0 90 50
+
