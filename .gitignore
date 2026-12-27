@@ -11,3 +11,6 @@
 .cache/
 __pycache__/
 *.pyc
+
+# Prowlarr runtime data
+/prowlarr/data/
