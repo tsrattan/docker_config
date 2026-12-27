@@ -14,3 +14,22 @@ __pycache__/
 
 # Prowlarr runtime data
 /prowlarr/data/
+
+# Portainer runtime data
+/portainer/data/
+/portainer/logs/
+
+# Sonarr runtime data
+/sonarr/asp/
+/sonarr/logs/
+/sonarr/MediaCover/
+/sonarr/Sentry/
+/sonarr/xdg/
+/sonarr/Jackett/log.txt
+/sonarr/*.db
+/sonarr/*.db-shm
+/sonarr/*.db-wal
+/sonarr/*.pid
+
+# UniFi runtime files
+/unifi/run/
